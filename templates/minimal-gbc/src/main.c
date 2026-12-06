@@ -261,7 +261,7 @@ static void play_init(void) {
     set_sprite_data(T_COIN, COIN_TILE_COUNT, coin_tiles);
     set_sprite_tile(0, T_SPR);
     set_sprite_prop(0, SPAL_HERO);
-    move_sprite(0, px + 8, py + 16);
+    move_sprite(0, px + 8, py + LEVEL_SCREEN_Y * 8 + 16);
     SHOW_SPRITES;
 }
 
@@ -291,7 +291,7 @@ static void play_loop(void) {
         if (joy & J_RIGHT) if (is_free(px + MOVE_SPEED, py)) px += MOVE_SPEED;
         if (joy & J_UP)    if (is_free(px, py - MOVE_SPEED)) py -= MOVE_SPEED;
         if (joy & J_DOWN)  if (is_free(px, py + MOVE_SPEED)) py += MOVE_SPEED;
-        move_sprite(0, px + 8, py + 16);
+        move_sprite(0, px + 8, py + LEVEL_SCREEN_Y * 8 + 16);
 
         /* 2-frame coin spin */
         if (++anim >= 8) {
@@ -301,8 +301,8 @@ static void play_loop(void) {
         }
 
         if (joy & J_SELECT) return;             /* back to the title screen */
-        remaining = STAR_TOTAL - score;
         for (i = 0; i < STAR_TOTAL; i++) collect_at(i);
+        remaining = STAR_TOTAL - score;
         draw_score();
 
         if (score >= STAR_TOTAL) {

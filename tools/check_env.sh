@@ -81,7 +81,7 @@ if command -v git >/dev/null 2>&1; then say "$ok" "git" "$(git --version)"; else
 
 echo
 if [ "$fail" -eq 0 ]; then
-  echo "Ready. Try: ./templates/minimal-gbc/build.sh && python3 tools/playtest.py --rom build/tile-hop.gbc --script 'wait:60,press:start:4,wait:30,snap:play'"
+  echo "Ready. Try: ./templates/minimal-gbc/build.sh && python3 tools/playtest.py --rom templates/minimal-gbc/build/tile-hop.gbc --script 'wait:60,press:start:4,wait:30,snap:play'"
   exit 0
 fi
 echo "Some required pieces are missing (see FAIL above)."
